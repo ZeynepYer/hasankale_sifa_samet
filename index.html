@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sene Can Olim Hasankale | Geleneksel Işgın Sirkesi</title>
+    <style>
+        :root { --ana-renk: #1b4332; --buton-renk: #25d366; --arka-plan: #f0f2f0; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: var(--arka-plan); display: flex; justify-content: center; padding: 20px; margin: 0; }
+        .kart { max-width: 450px; width: 100%; background: white; border-radius: 20px; border: 2px solid var(--ana-renk); overflow: hidden; box-shadow: 0 10px 25px rgba(0,0,0,0.1); }
+        .ust-bolum { background: var(--ana-renk); color: white; padding: 25px; text-align: center; }
+        .slogan { font-style: italic; font-weight: bold; font-size: 1.3rem; display: block; margin-bottom: 5px; }
+        .icerik { padding: 30px; }
+        .fiyat-karti { background: #f8f9fa; padding: 20px; border-radius: 12px; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; border: 1px solid #eee; }
+        .miktar-kontrol { display: flex; align-items: center; gap: 15px; }
+        .m-btn { background: white; border: 1px solid #ddd; width: 35px; height: 35px; border-radius: 8px; cursor: pointer; font-weight: bold; font-size: 1.2rem; color: var(--ana-renk); }
+        .bilgi-paneli { background: #fffde7; border-left: 5px solid #fbc02d; padding: 15px; margin: 20px 0; font-size: 0.95rem; line-height: 1.5; color: #444; border-radius: 0 10px 10px 0; }
+        input, textarea { width: 100%; padding: 12px; margin: 8px 0; border: 1px solid #ccc; border-radius: 10px; box-sizing: border-box; font-size: 1rem; outline: none; }
+        input:focus { border-color: var(--ana-renk); }
+        .siparis-buton { background: var(--buton-renk); color: white; border: none; padding: 20px; width: 100%; border-radius: 12px; font-size: 1.2rem; font-weight: bold; cursor: pointer; transition: 0.3s; margin-top: 15px; box-shadow: 0 4px 10px rgba(37, 211, 102, 0.3); }
+        .siparis-buton:hover { background: #1ebe57; transform: translateY(-2px); }
+        .yasal-uyari { font-size: 0.75rem; color: #888; text-align: center; margin-top: 25px; border-top: 1px solid #eee; padding-top: 15px; font-style: italic; }
+    </style>
+</head>
+<body>
+
+<div class="kart">
+    <div class="ust-bolum">
+        <span class="slogan">"Sene Can Olim Hasankale"</span>
+        <span>Erzurum Yaylalarından Gelen Şifa</span>
+    </div>
+
+    <div class="icerik">
+        <div style="text-align: center; margin-bottom: 20px;">
+            <h2 style="margin: 0; color: var(--ana-renk);">Geleneksel Işgın Sirkesi</h2>
+            <small style="color: #666;">%100 Doğal Fermantasyon (500 ml)</small>
+        </div>
+
+        <div class="fiyat-karti">
+            <div>
+                <div style="font-size: 0.85rem; color: #777;">Toplam Sepet Tutarı</div>
+                <div id="toplamGosterge" style="font-size: 1.6rem; font-weight: 800; color: var(--ana-renk);">1.000 TL</div>
+            </div>
+            <div class="miktar-kontrol">
+                <button class="m-btn" onclick="miktarAyarla(-1)">-</button>
+                <span id="adetGosterge" style="font-weight: bold; font-size: 1.3rem;">1</span>
+                <button class="m-btn" onclick="miktarAyarla(1)">+</button>
+            </div>
+        </div>
+
+        <div class="bilgi-paneli">
+            <strong>Tavsiye Edilen Kullanım Şekli:</strong><br>
+            Şeker dengesini destekleyici özelliği ile bilinir. Sabah ve akşam olmak üzere, bir su bardağı suya 1 yemek kaşığı Işgın sirkesi eklenerek tüketilmesi önerilir. Mide hassasiyeti olanların tok karnına, olmayanların ise aç karnına tüketmesi tavsiye edilir.
+        </div>
+
+        <div class="form-alani">
+            <input type="text" id="adSoyad" placeholder="Adınız Soyadınız">
+            <input type="tel" id="telefon" placeholder="Cep Telefonunuz (05xx xxx xx xx)">
+            <textarea id="adres" rows="3" placeholder="Teslimat Adresiniz (Mahalle, Sokak, No, İlçe/İl)"></textarea>
+        </div>
+
+        <button class="siparis-buton" onclick="whatsappGonder()">
+            SİPARİŞİ WHATSAPP'TAN TAMAMLA
+        </button>
+
+        <div class="yasal-uyari">
+            * Bu ürün bir gıda takviyesidir, ilaç değildir. Geleneksel kullanım bilgilerine dayanmaktadır. Ciddi sağlık sorunlarınızda mutlaka doktorunuza danışınız.
+        </div>
+    </div>
+</div>
+
+<script>
+    let sepetAdet = 1;
+    const birimFiyat = 1000;
+
+    function miktarAyarla(degisim) {
+        sepetAdet = Math.max(1, sepetAdet + degisim);
+        document.getElementById('adetGosterge').innerText = sepetAdet;
+        document.getElementById('toplamGosterge').innerText = (sepetAdet * birimFiyat).toLocaleString('tr-TR') + " TL";
+    }
+
+    function whatsappGonder() {
+        const ad = document.getElementById('adSoyad').value;
+        const tel = document.getElementById('telefon').value;
+        const adr = document.getElementById('adres').value;
+
+        if(!ad || !tel || !adr) {
+            alert("Lütfen tüm alanları doldurun!");
+            return;
+        }
+
+        const mesaj = `*YENİ SİPARİŞ - HASANKALE*%0A` +
+                      `--------------------------%0A` +
+                      `*Müşteri:* ${ad}%0A` +
+                      `*Telefon:* ${tel}%0A` +
+                      `*Ürün:* Işgın Sirkesi (500ml)%0A` +
+                      `*Adet:* ${sepetAdet} Adet%0A` +
+                      `*Toplam:* ${sepetAdet * birimFiyat} TL%0A` +
+                      `*Adres:* ${adr}%0A` +
+                      `--------------------------%0A` +
+                      `_Sene can olim Hasankale!_`;
+
+        window.open(`https://wa.me/905376704398?text=${mesaj}`, '_blank');
+    }
+</script>
+
+</body>
+</html>
